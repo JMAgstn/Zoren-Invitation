@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoren's Invitation</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        display: flex;
+        min-height: 100vh;
+        background: #0b1d3a;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 220px;
+        background: linear-gradient(180deg, #0d2b55, #08162f);
+        color: white;
+        padding: 20px;
+        position: fixed;
+        height: 100%;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 20px;
+        color: #ffd36b;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        text-decoration: none;
+        color: white;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.08);
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+        background: #ffd36b;
+        color: #000;
+        font-weight: bold;
+    }
+
+    /* Main Content */
+    .content {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .page {
+        display: none;
+        width: 100%;
+        max-width: 900px;
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .page img {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        body {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .sidebar h2 {
+            display: none;
+        }
+
+        .content {
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>🚀 Zoren's Event</h2>
+    <a href="#" class="nav-link active" onclick="showPage('front')">Invitation</a>
+    <a href="#" class="nav-link" onclick="showPage('back')">Godparents</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+    <!-- Page 1 -->
+    <div id="front" class="page active">
+       <img src="zoren front.jpg" alt="Invitation Front Page">
+    </div>
+
+    <!-- Page 2 -->
+    <div id="back" class="page">
+        <img src="zoren back.jpg" alt="Invitation Back Page">
+    </div>
+
+</div>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        const links = document.querySelectorAll('.nav-link');
+
+        pages.forEach(page => page.classList.remove('active'));
+        links.forEach(link => link.classList.remove('active'));
+
+        document.getElementById(pageId).classList.add('active');
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
